@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title> Aylin-Love 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            background: linear-gradient(135deg, #ffddee 0%, #f9c8e7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.6s ease;
+            padding: 15px;
+        }
+
+        /* СУПЕР РЕЖИМ: всё становится ещё красивее */
+        body.super-mode {
+            background: radial-gradient(circle at 20% 20%, #ffb6d9, #c44dff, #7b2cbf);
+            background-size: 200% 200%;
+            animation: superBackground 6s infinite alternate;
+        }
+
+        @keyframes superBackground {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+        body.super-mode .main-card {
+            background: rgba(255, 240, 250, 0.9);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 50px rgba(180, 0, 200, 0.5), 0 0 30px #ff99cc;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        body.super-mode h1,
+        body.super-mode h2 {
+            text-shadow: 0 0 15px #ff66aa, 0 0 30px #ff99ff;
+        }
+
+        .device-selector {
+            background: white;
+            border-radius: 40px;
+            padding: 25px 25px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .device-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .device-btn {
+            background: #ff85b3;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+            padding: 18px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            flex: 1 1 130px;
+            box-shadow: 0 8px 15px rgba(255, 105, 135, 0.4);
+            letter-spacing: 0.5px;
+            background: linear-gradient(145deg, #ff7aa2, #ff4d7a);
+        }
+
+        .device-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 25px rgba(255, 80, 120, 0.6);
+        }
+
+        .main-card {
+            background: rgba(255, 250, 253, 0.9);
+            backdrop-filter: blur(12px);
+            border-radius: 55px;
+            padding: 25px 22px 30px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 35px 50px rgba(200, 100, 130, 0.4);
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            color: #d43f6b;
+            margin-bottom: 5px;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(255, 140, 170, 0.8);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #b3416a;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .vibe-text {
+            background: #ffeef4;
+            border-radius: 30px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #a1244e;
+            box-shadow: inset 0 0 15px #ffd0dd;
+        }
+
+        .games-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0 10px;
+        }
+
+        .game-card {
+            background: #ffffffdd;
+            border-radius: 35px;
+            padding: 15px;
+            flex: 1 1 140px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.2s;
+            cursor: pointer;
+            font-weight: 700;
+            color: #c73b62;
+            border: 2px solid #ffb3c6;
+        }
+
+        .game-card:hover {
+            background: #ffd9e6;
+            transform: scale(1.03);
+        }
+
+        .secret-menu {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #b35b7a;
+            cursor: pointer;
+            text-decoration: underline wavy #ff99bb;
+            user-select: none;
+        }
+
+        .password-area {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .password-input {
+            border-radius: 30px;
+            border: 2px solid #ff8da1;
+            padding: 12px 18px;
+            font-size: 1rem;
+            outline: none;
+            background: #fff5f8;
+            width: 180px;
+        }
+
+        .password-btn {
+            background: #ff5e8a;
+            border: none;
+            color: white;
+            border-radius: 30px;
+            padding: 12px 22px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .game-container {
+            margin-top: 20px;
+            background: #ffe9f0;
+            border-radius: 35px;
+            padding: 15px;
+        }
+
+        canvas {
+            background: #33111e;
+            border-radius: 25px;
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 0 20px #ff7b9c;
+        }
+
+        .mobile-controls {
+            display: none;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            background: #ff3366;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: #d9a5b3;
+            margin-top: 10px;
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: none;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        hr {
+            border: 1px solid #ffbfd5;
+            margin: 18px 0;
+        }
+    </style>
+</head>
+<body id="mainBody">
+    <!-- ЭКРАН ВЫБОРА УСТРОЙСТВА -->
+    <div id="deviceScreen" class="device-selector">
+        <h2 style="color:#c43b5c;">📱💻 Выбери устройство</h2>
+        <p style="color:#b34b67;">Aylin-Love адаптируется под тебя</p>
+        <div class="device-buttons">
+            <button class="device-btn" onclick="setDevice('phone')">📱 Телефон</button>
+            <button class="device-btn" onclick="setDevice('tablet')">📋 Планшет</button>
+            <button class="device-btn" onclick="setDevice('pc')">💻 ПК</button>
+        </div>
+        <p style="margin-top:20px; font-size:0.9rem; color:#cc7b93;">Потом можно сменить в меню</p>
+    </div>
+
+    <!-- ОСНОВНОЙ САЙТ (изначально скрыт) -->
+    <div id="mainSite" class="main-card" style="display: none;">
+        <h1>Aylin-Love 💗</h1>
+        <div class="subtitle">💫 Вайбовая девочка • Твоя вселенная</div>
+        <div class="vibe-text">
+            ✨ Айлин — это эстетика, нежность и драйв. Она крутая, стильная, с лучезарной улыбкой. С ней мир становится ярче! ✨
+        </div>
+
+        <h2 style="color:#c94b6e; margin:10px 0;">🎮 Игры Aylin-Kritish</h2>
+        <div class="games-grid">
+            <div class="game-card" onclick="openGame('guess')">🔢 Угадай число<br><small>с Айлин</small></div>
+            <div class="game-card" onclick="openGame('snake')">🐍 Змейка<br><small>Aylin edition</small></div>
+        </div>
+
+        <!-- Игровая зона -->
+        <div id="gameArea" style="display: none;">
+            <div id="guessGameDiv">
+                <p style="font-weight:bold;">Угадай число от 1 до 20</p>
+                <input type="number" id="guessInput" placeholder="Твоё число"
+                    style="padding:10px; border-radius:20px; border:2px solid pink; width:120px; text-align:center;">
+                <button onclick="checkGuess()"
+                    style="background:#ff4d7a; color:white; border:none; padding:10px 20px; border-radius:30px; margin-left:5px;">Проверить</button>
+                <p id="guessMessage" style="margin-top:10px; font-weight:600;">💖</p>
+                <button class="back-btn" onclick="closeGame()">Назад</button>
+            </div>
+            <div id="snakeGameDiv" style="display: none;">
+                <canvas id="snakeCanvas" width="300" height="300"></canvas>
+                <div id="mobileControls" class="mobile-controls">
+                    <button class="ctrl-btn" onclick="changeDirection('up')">⬆️</button>
+                    <div style="display:flex; gap:30px;">
+                        <button class="ctrl-btn" onclick="changeDirection('left')">⬅️</button>
+                        <button class="ctrl-btn" onclick="changeDirection('right')">➡️</button>
+                    </div>
+                    <button class="ctrl-btn" onclick="changeDirection('down')">⬇️</button>
+                </div>
+                <p style="margin-top:5px;">Счёт: <span id="snakeScore">0</span></p>
+                <button class="back-btn" onclick="closeGame()">Выйти</button>
+            </div>
+        </div>
+
+        <!-- Секретное меню -->
+        <div class="secret-menu" onclick="togglePasswordField()">🔐 Секретная менюшка (нажми)</div>
+        <div id="passwordBlock" style="display: none;" class="password-area">
+            <input type="password" id="secretPassword" class="password-input" placeholder="Пароль">
+            <button class="password-btn" onclick="checkPassword()">Войти</button>
+        </div>
+        <p id="secretStatus" style="margin-top:6px; font-weight:bold;"></p>
+        <hr>
+        <p style="color:#b35b7a;">Сделано с любовью для Айлин 💕</p>
+        <button class="back-btn" onclick="location.reload()">🔄 Сменить устройство</button>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let currentDevice = 'pc'; // по умолчанию
+        let secretUnlocked = false;
+        let snakeInterval = null;
+        let snake = [{ x: 10, y: 10 }];
+        let food = { x: 15, y: 15 };
+        let direction = 'right';
+        let nextDirection = 'right';
+        let snakeScore = 0;
+        let secretNumber = Math.floor(Math.random() * 20) + 1;
+
+        const canvas = document.getElementById('snakeCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+
+        // ----- ВЫБОР УСТРОЙСТВА -----
+        function setDevice(device) {
+            currentDevice = device;
+            document.getElementById('deviceScreen').style.display = 'none';
+            document.getElementById('mainSite').style.display = 'block';
+
+            // Управление видимостью мобильных кнопок
+            const mobileDiv = document.getElementById('mobileControls');
+            if (device === 'phone' || device === 'tablet') {
+                if (mobileDiv) mobileDiv.style.display = 'flex';
+            } else {
+                if (mobileDiv) mobileDiv.style.display = 'none';
+            }
+
+            // Если супер-режим активен, применяем класс
+            if (secretUnlocked) {
+                document.getElementById('mainBody').classList.add('super-mode');
+            }
+        }
+
+        // ----- СЕКРЕТНЫЙ ПАРОЛЬ -----
+        function togglePasswordField() {
+            const block = document.getElementById('passwordBlock');
+            if (block.style.display === 'none' || block.style.display === '') {
+                block.style.display = 'flex';
+            } else {
+                block.style.display = 'none';
+            }
+        }
+
+        function checkPassword() {
+            const pass = document.getElementById('secretPassword').value.trim();
+            if (pass === 'Aylinka-Love') {
+                secretUnlocked = true;
+                document.getElementById('mainBody').classList.add('super-mode');
+                document.getElementById('secretStatus').innerText = '🌟 Супер-режим активирован! Всё стало ещё красивее!';
+                document.getElementById('secretStatus').style.color = '#ff0099';
+                document.getElementById('passwordBlock').style.display = 'none';
+            } else {
+                alert('Неверный пароль, попробуй ещё раз 💔');
+                document.getElementById('secretPassword').value = '';
+            }
+        }
+
+        // ----- ЗАПУСК ИГР -----
+        function openGame(gameType) {
+            console.log('Открываю игру:', gameType);
+            const gameArea = document.getElementById('gameArea');
+            const guessDiv = document.getElementById('guessGameDiv');
+            const snakeDiv = document.getElementById('snakeGameDiv');
+
+            gameArea.style.display = 'block';
+
+            if (gameType === 'guess') {
+                guessDiv.style.display = 'block';
+                snakeDiv.style.display = 'none';
+                stopSnake();
+                document.getElementById('guessMessage').innerText = '💖';
+                document.getElementById('guessInput').value = '';
+                secretNumber = Math.floor(Math.random() * 20) + 1;
+            } else if (gameType === 'snake') {
+                guessDiv.style.display = 'none';
+                snakeDiv.style.display = 'block';
+                initSnake();
+
+                // Проверяем мобильные кнопки
+                const mobileDiv = document.getElementById('mobileControls');
+                if (currentDevice === 'phone' || currentDevice === 'tablet') {
+                    if (mobileDiv) mobileDiv.style.display = 'flex';
+                } else {
+                    if (mobileDiv) mobileDiv.style.display = 'none';
+                }
+            }
+        }
+
+        function closeGame() {
+            document.getElementById('gameArea').style.display = 'none';
+            stopSnake();
+        }
+
+        // ----- УГАДАЙ ЧИСЛО -----
+        function checkGuess() {
+            const input = document.getElementById('guessInput');
+            const guess = parseInt(input.value);
+            const msg = document.getElementById('guessMessage');
+
+            if (isNaN(guess) || guess < 1 || guess > 20) {
+                msg.innerText = 'Введи число от 1 до 20 🙈';
+                return;
+            }
+
+            if (guess === secretNumber) {
+                msg.innerText = '🎉 Айлин гордится! Ты угадала! Новое число загадано.';
+                secretNumber = Math.floor(Math.random() * 20) + 1;
+                input.value = '';
+            } else if (guess < secretNumber) {
+                msg.innerText = '📈 Маловато! Попробуй больше.';
+            } else {
+                msg.innerText = '📉 Многовато! Попробуй меньше.';
+            }
+        }
+
+        // ----- ЗМЕЙКА -----
+        function initSnake() {
+            stopSnake();
+            snake = [{ x: 10, y: 10 }];
+            direction = 'right';
+            nextDirection = 'right';
+            snakeScore = 0;
+            document.getElementById('snakeScore').innerText = snakeScore;
+            placeFood();
+            drawSnake();
+
+            if (canvas) {
+                snakeInterval = setInterval(stepSnake, 150);
+            }
+        }
+
+        function placeFood() {
+            food = {
+                x: Math.floor(Math.random() * 20),
+                y: Math.floor(Math.random() * 20)
+            };
+
+            // Проверка чтобы еда не попала на змею
+            for (let seg of snake) {
+                if (seg.x === food.x && seg.y === food.y) {
+                    placeFood();
+                    break;
+                }
+            }
+        }
+
+        function stepSnake() {
+            direction = nextDirection;
+            const head = snake[0];
+            let newHead = { x: head.x, y: head.y };
+
+            if (direction === 'right') newHead.x++;
+            else if (direction === 'left') newHead.x--;
+            else if (direction === 'up') newHead.y--;
+            else if (direction === 'down') newHead.y++;
+
+            // Проверка границ
+            if (newHead.x < 0 || newHead.x > 19 || newHead.y < 0 || newHead.y > 19) {
+                alert('💔 Змейка врезалась! Игра окончена. Счёт: ' + snakeScore);
+                initSnake();
+                return;
+            }
+
+            // Проверка столкновения с собой
+            for (let seg of snake) {
+                if (seg.x === newHead.x && seg.y === newHead.y) {
+                    alert('💔 Укусила себя! Счёт: ' + snakeScore);
+                    initSnake();
+                    return;
+                }
+            }
+
+            snake.unshift(newHead);
+
+            if (newHead.x === food.x && newHead.y === food.y) {
+                snakeScore++;
+                document.getElementById('snakeScore').innerText = snakeScore;
+                placeFood();
+            } else {
+                snake.pop();
+            }
+
+            drawSnake();
+        }
+
+        function drawSnake() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, 300, 300);
+
+            // Рисуем еду
+            ctx.fillStyle = '#ff4d7a';
+            ctx.fillRect(food.x * 15, food.y * 15, 15, 15);
+
+            // Рисуем змейку
+            ctx.fillStyle = '#f9a8d4';
+            for (let seg of snake) {
+                ctx.fillRect(seg.x * 15, seg.y * 15, 15, 15);
+            }
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1;
+            for (let seg of snake) {
+                ctx.strokeRect(seg.x * 15, seg.y * 15, 15, 15);
+            }
+        }
+
+        function changeDirection(dir) {
+            if (dir === 'up' && direction !== 'down') nextDirection = 'up';
+            if (dir === 'down' && direction !== 'up') nextDirection = 'down';
+            if (dir === 'left' && direction !== 'right') nextDirection = 'left';
+            if (dir === 'right' && direction !== 'left') nextDirection = 'right';
+        }
+
+        function stopSnake() {
+            if (snakeInterval) {
+                clearInterval(snakeInterval);
+                snakeInterval = null;
+            }
+        }
+
+        // ----- УПРАВЛЕНИЕ С КЛАВИАТУРЫ (ПК) -----
+        window.addEventListener('keydown', function (e) {
+            const snakeDiv = document.getElementById('snakeGameDiv');
+            if (snakeDiv && snakeDiv.style.display === 'block') {
+                if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    changeDirection('up');
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    changeDirection('down');
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    changeDirection('left');
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    changeDirection('right');
+                }
+            }
+        });
+
+        console.log('Сайт Aylin-Love загружен и готов! 💖');
+    </script>
+</body>
+</html>
